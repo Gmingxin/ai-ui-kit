@@ -1,0 +1,43 @@
+/* ai-ui-kit — design-first components for AI products (MIT) */
+:root{
+  --ease-breath:cubic-bezier(0.22,1,0.36,1);
+  --glass-bg:rgba(255,255,255,.08);
+  --glass-border:rgba(255,255,255,.18);
+  --glass-highlight:rgba(255,255,255,.35);
+}
+.glass-card{
+  background:var(--glass-bg);
+  border:1px solid var(--glass-border);
+  border-radius:20px;
+  backdrop-filter:blur(18px) saturate(160%);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
+  box-shadow:inset 0 1px 0 var(--glass-highlight),0 12px 40px rgba(0,0,0,.18);
+  transition:transform .35s var(--ease-breath),box-shadow .35s var(--ease-breath);
+}
+.glass-card:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 var(--glass-highlight),0 18px 48px rgba(0,0,0,.22)}
+.breath-btn{
+  padding:10px 20px;border-radius:999px;border:1px solid var(--glass-border);
+  background:var(--glass-bg);color:inherit;cursor:pointer;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  transition:background .15s var(--ease-breath),border-color .15s var(--ease-breath);
+}
+.breath-btn:hover{background:rgba(255,255,255,.16);border-color:var(--glass-highlight)}
+.breath-btn:active{background:rgba(255,255,255,.22)}
+.glass-dock{
+  display:inline-flex;gap:8px;padding:8px;border-radius:999px;
+  background:var(--glass-bg);border:1px solid var(--glass-border);
+  backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);
+  box-shadow:inset 0 1px 0 var(--glass-highlight),0 16px 44px rgba(0,0,0,.2);
+}
+.glass-dock>*{transition:transform .25s var(--ease-breath)}
+.glass-dock>*:hover{transform:translateY(-3px)}
+.shimmer-text{
+  background:linear-gradient(100deg,currentColor 40%,rgba(255,255,255,.85) 50%,currentColor 60%);
+  background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shimmer 1.6s linear infinite;
+}
+@keyframes shimmer{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){
+  .glass-card,.breath-btn,.glass-dock>*{transition:none}
+  .shimmer-text{animation:none;color:inherit;background:none}
+}
