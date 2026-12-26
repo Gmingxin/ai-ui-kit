@@ -1,43 +1,134 @@
-/* ai-ui-kit — design-first components for AI products (MIT) */
+/* ai-ui-kit — design-first components for AI products (MIT)
+   Zero dependencies. Copy this file, use the classes. */
 :root{
   --ease-breath:cubic-bezier(0.22,1,0.36,1);
-  --glass-bg:rgba(255,255,255,.08);
-  --glass-border:rgba(255,255,255,.18);
-  --glass-highlight:rgba(255,255,255,.35);
+  /* OKLCH theme tokens — override these to re-skin every component */
+  --ai-accent:oklch(72% 0.14 235);
+  --ai-ink:oklch(96% 0.01 240);
+  --ai-ink-muted:oklch(78% 0.02 240);
+  --glass-bg:oklch(100% 0 0 / .08);
+  --glass-bg-strong:oklch(100% 0 0 / .16);
+  --glass-border:oklch(100% 0 0 / .18);
+  --glass-highlight:oklch(100% 0 0 / .35);
+  --glass-shadow:0 12px 40px oklch(0% 0 0 / .18);
 }
+@media (prefers-color-scheme:light){
+  :root{
+    --ai-ink:oklch(24% 0.02 240);
+    --ai-ink-muted:oklch(46% 0.02 240);
+    --glass-bg:oklch(100% 0 0 / .55);
+    --glass-bg-strong:oklch(100% 0 0 / .8);
+    --glass-border:oklch(20% 0.02 240 / .12);
+    --glass-highlight:oklch(100% 0 0 / .9);
+    --glass-shadow:0 12px 40px oklch(30% 0.03 240 / .14);
+  }
+}
+
+/* GlassCard — liquid-glass surface */
 .glass-card{
   background:var(--glass-bg);
   border:1px solid var(--glass-border);
   border-radius:20px;
   backdrop-filter:blur(18px) saturate(160%);
   -webkit-backdrop-filter:blur(18px) saturate(160%);
-  box-shadow:inset 0 1px 0 var(--glass-highlight),0 12px 40px rgba(0,0,0,.18);
+  box-shadow:inset 0 1px 0 var(--glass-highlight),var(--glass-shadow);
   transition:transform .35s var(--ease-breath),box-shadow .35s var(--ease-breath);
 }
-.glass-card:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 var(--glass-highlight),0 18px 48px rgba(0,0,0,.22)}
+.glass-card:hover{transform:translateY(-2px)}
+
+/* BreathButton — 150ms breathing hover, no scale, no bounce */
 .breath-btn{
   padding:10px 20px;border-radius:999px;border:1px solid var(--glass-border);
-  background:var(--glass-bg);color:inherit;cursor:pointer;
+  background:var(--glass-bg);color:inherit;cursor:pointer;font:inherit;
   backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   transition:background .15s var(--ease-breath),border-color .15s var(--ease-breath);
 }
-.breath-btn:hover{background:rgba(255,255,255,.16);border-color:var(--glass-highlight)}
-.breath-btn:active{background:rgba(255,255,255,.22)}
+.breath-btn:hover{background:var(--glass-bg-strong);border-color:var(--glass-highlight)}
+.breath-btn:active{background:var(--glass-bg-strong)}
+.breath-btn:focus-visible{outline:2px solid var(--ai-accent);outline-offset:2px}
+
+/* GlassDock — floating glass toolbar, magnetic hover lift */
 .glass-dock{
   display:inline-flex;gap:8px;padding:8px;border-radius:999px;
   background:var(--glass-bg);border:1px solid var(--glass-border);
   backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);
-  box-shadow:inset 0 1px 0 var(--glass-highlight),0 16px 44px rgba(0,0,0,.2);
+  box-shadow:inset 0 1px 0 var(--glass-highlight),var(--glass-shadow);
 }
 .glass-dock>*{transition:transform .25s var(--ease-breath)}
 .glass-dock>*:hover{transform:translateY(-3px)}
+
+/* ShimmerText — restrained AI "thinking" shimmer */
 .shimmer-text{
-  background:linear-gradient(100deg,currentColor 40%,rgba(255,255,255,.85) 50%,currentColor 60%);
+  background:linear-gradient(100deg,currentColor 40%,var(--glass-highlight) 50%,currentColor 60%);
   background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
   animation:shimmer 1.6s linear infinite;
 }
 @keyframes shimmer{to{background-position:-200% 0}}
+
+/* PromptBox — the AI composer: glass shell, accent focus ring, no layout shift.
+   Markup: <label class="prompt-box"><textarea placeholder="Ask anything…"></textarea>
+             <span class="prompt-box__bar">…chips / send button…</span></label> */
+.prompt-box{
+  display:block;padding:14px 16px 10px;border-radius:24px;
+  background:var(--glass-bg);border:1px solid var(--glass-border);
+  backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
+  box-shadow:inset 0 1px 0 var(--glass-highlight),var(--glass-shadow);
+  transition:border-color .2s var(--ease-breath),box-shadow .2s var(--ease-breath);
+}
+.prompt-box:focus-within{
+  border-color:var(--ai-accent);
+  box-shadow:inset 0 1px 0 var(--glass-highlight),0 0 0 3px oklch(from var(--ai-accent) l c h / .25),var(--glass-shadow);
+}
+.prompt-box textarea{
+  width:100%;border:0;outline:0;resize:none;background:transparent;
+  color:inherit;font:inherit;line-height:1.55;
+}
+.prompt-box textarea::placeholder{color:var(--ai-ink-muted)}
+.prompt-box__bar{display:flex;align-items:center;gap:8px;margin-top:8px}
+.prompt-box__bar .spacer{flex:1}
+
+/* TokenChip — model / context / cost metadata, tabular numbers */
+.token-chip{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 10px;border-radius:999px;
+  border:1px solid var(--glass-border);background:var(--glass-bg);
+  color:var(--ai-ink-muted);font-size:12px;line-height:1.4;
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.token-chip b{color:inherit;font-weight:600}
+.token-chip .dot{width:6px;height:6px;border-radius:50%;background:var(--ai-accent)}
+
+/* GlassPopover — zero-JS popover on <details>, breathing open motion.
+   Markup: <details class="glass-popover"><summary>Model</summary>
+             <div class="glass-popover__panel">…</div></details> */
+.glass-popover{position:relative;display:inline-block}
+.glass-popover>summary{
+  list-style:none;cursor:pointer;padding:8px 14px;border-radius:999px;
+  border:1px solid var(--glass-border);background:var(--glass-bg);
+  transition:background .15s var(--ease-breath);
+}
+.glass-popover>summary::-webkit-details-marker{display:none}
+.glass-popover>summary:hover{background:var(--glass-bg-strong)}
+.glass-popover>summary:focus-visible{outline:2px solid var(--ai-accent);outline-offset:2px}
+.glass-popover__panel{
+  position:absolute;left:0;top:calc(100% + 8px);z-index:20;min-width:220px;
+  padding:8px;border-radius:16px;
+  background:var(--glass-bg-strong);border:1px solid var(--glass-border);
+  backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);
+  box-shadow:inset 0 1px 0 var(--glass-highlight),var(--glass-shadow);
+}
+.glass-popover[open] .glass-popover__panel{animation:popover-in .22s var(--ease-breath)}
+@keyframes popover-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.glass-popover__item{
+  display:flex;justify-content:space-between;gap:16px;width:100%;
+  padding:8px 10px;border:0;border-radius:10px;background:transparent;
+  color:inherit;font:inherit;text-align:left;cursor:pointer;
+  transition:background .15s var(--ease-breath);
+}
+.glass-popover__item:hover{background:var(--glass-bg)}
+
 @media (prefers-reduced-motion:reduce){
-  .glass-card,.breath-btn,.glass-dock>*{transition:none}
+  .glass-card,.breath-btn,.glass-dock>*,.prompt-box,.glass-popover>summary,.glass-popover__item{transition:none}
   .shimmer-text{animation:none;color:inherit;background:none}
+  .glass-popover[open] .glass-popover__panel{animation:none}
 }

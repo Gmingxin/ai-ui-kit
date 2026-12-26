@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ai-ui-kit — live playground</title>
+<meta name="description" content="Design-first UI components for AI products: liquid glass, breathing motion, zero dependencies.">
+<link rel="stylesheet" href="src/ai-ui-kit.css">
+<style>
+  body{margin:0;min-height:100vh;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--ai-ink);background:radial-gradient(900px 600px at 20% 0%,oklch(45% .09 235),transparent),
+    radial-gradient(800px 600px at 90% 100%,oklch(40% .07 175),transparent),oklch(18% .02 240)}
+  @media (prefers-color-scheme:light){body{background:radial-gradient(900px 600px at 20% 0%,oklch(88% .05 235),transparent),
+    radial-gradient(800px 600px at 90% 100%,oklch(90% .04 175),transparent),oklch(97% .005 240)}}
+  main{max-width:760px;margin:0 auto;padding:64px 20px 96px;display:grid;gap:28px}
+  h1{font-size:40px;margin:0;letter-spacing:-.02em}
+  .sub{color:var(--ai-ink-muted);line-height:1.6;margin:8px 0 0}
+  section{display:grid;gap:12px}
+  h2{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--ai-ink-muted);margin:0}
+  .card{padding:22px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+  footer{color:var(--ai-ink-muted);font-size:14px}
+  a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>ai-ui-kit</h1>
+    <p class="sub">Design-first UI components for AI products — liquid glass surfaces,
+    breathing hover motion, OKLCH theme tokens, zero dependencies.
+    This page is the live playground: every component below is the real CSS, no build step.</p>
+    <p class="row" style="margin-top:16px">
+      <span class="token-chip"><span class="dot"></span><b>7</b> components</span>
+      <span class="token-chip"><b>0</b> dependencies</span>
+      <span class="token-chip">MIT</span>
+    </p>
+  </header>
+
+  <section>
+    <h2>PromptBox + TokenChip</h2>
+    <label class="prompt-box">
+      <textarea rows="3" placeholder="Ask anything… (click me — the focus ring is the component)"></textarea>
+      <span class="prompt-box__bar">
+        <span class="token-chip"><span class="dot"></span>model <b>auto</b></span>
+        <span class="token-chip">context <b>128k</b></span>
+        <span class="spacer"></span>
+        <button class="breath-btn" type="button">Send</button>
+      </span>
+    </label>
+  </section>
+
+  <section>
+    <h2>GlassPopover (zero JS, native &lt;details&gt;)</h2>
+    <div class="row">
+      <details class="glass-popover">
+        <summary>Choose model</summary>
+        <div class="glass-popover__panel">
+          <button class="glass-popover__item" type="button"><span>Fast</span><span class="token-chip">~0.4s</span></button>
+          <button class="glass-popover__item" type="button"><span>Deep think</span><span class="token-chip">~8s</span></button>
+          <button class="glass-popover__item" type="button"><span>Local</span><span class="token-chip">offline</span></button>
+        </div>
+      </details>
+      <span class="shimmer-text">Thinking…</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>GlassCard + BreathButton</h2>
+    <div class="glass-card card">
+      <p style="margin:0 0 14px;line-height:1.6">Hover this card: it lifts 2px on a breathing ease —
+      <code>cubic-bezier(0.22, 1, 0.36, 1)</code>. No scale, no bounce, no purple gradient.</p>
+      <div class="row">
+        <button class="breath-btn" type="button">Generate</button>
+        <button class="breath-btn" type="button">Regenerate</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>GlassDock</h2>
+    <div class="glass-dock">
+      <button class="breath-btn" type="button">Chat</button>
+      <button class="breath-btn" type="button">Image</button>
+      <button class="breath-btn" type="button">Code</button>
+      <button class="breath-btn" type="button">Voice</button>
+    </div>
+  </section>
+
+  <footer>
+    Built by <a href="https://github.com/Gmingxin">Mingxin Guo</a> ·
+    <a href="https://github.com/Gmingxin/ai-ui-kit">Source on GitHub</a> ·
+    respects <code>prefers-reduced-motion</code> and light/dark scheme.
+  </footer>
+</main>
+</body>
+</html>
