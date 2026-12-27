@@ -32,7 +32,7 @@
     breathing hover motion, OKLCH theme tokens, zero dependencies.
     This page is the live playground: every component below is the real CSS, no build step.</p>
     <p class="row" style="margin-top:16px">
-      <span class="token-chip"><span class="dot"></span><b>7</b> components</span>
+      <span class="token-chip"><span class="dot"></span><b>8</b> components</span>
       <span class="token-chip"><b>0</b> dependencies</span>
       <span class="token-chip">MIT</span>
     </p>
@@ -88,11 +88,26 @@
     </div>
   </section>
 
+  <section>
+    <h2>GlassTabBar (drag the lens)</h2>
+    <div class="glass-card card" style="display:grid;justify-items:center;gap:14px">
+      <nav class="glass-tabbar" data-glass-tabbar aria-label="Demo tabs">
+        <span class="glass-tabbar__lens" aria-hidden="true"></span>
+        <button class="glass-tabbar__tab" type="button" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg>Home</button>
+        <button class="glass-tabbar__tab" type="button" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search</button>
+        <button class="glass-tabbar__tab" type="button" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.5 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21z"/></svg>Likes</button>
+        <button class="glass-tabbar__tab" type="button" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg>Profile</button>
+      </nav>
+      <p style="margin:0;color:var(--ai-ink-muted);font-size:14px">Floating capsule, lens follows your drag, liquid stretch with velocity. Click works too.</p>
+    </div>
+  </section>
+
   <footer>
     Built by <a href="https://github.com/Gmingxin">Mingxin Guo</a> ·
     <a href="https://github.com/Gmingxin/ai-ui-kit">Source on GitHub</a> ·
     respects <code>prefers-reduced-motion</code> and light/dark scheme.
   </footer>
 </main>
+<script src="src/glass-tabbar.js"></script>
 </body>
 </html>

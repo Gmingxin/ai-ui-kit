@@ -22,6 +22,7 @@ Built by [Mingxin Guo](https://github.com/Gmingxin), engineer building AI tools 
 | `PromptBox` | AI composer shell: glass surface, accent focus ring via `:focus-within`, zero layout shift |
 | `TokenChip` | Model / context / cost metadata chip with tabular numbers |
 | `GlassPopover` | Zero-JS popover on native `<details>`, breathing open motion, keyboard focus ring |
+| `GlassTabBar` | Floating liquid-glass tab bar: lens follows your drag, liquid stretch with velocity, icon magnification (`src/glass-tabbar.js`, zero deps) |
 
 ## Quick start
 
@@ -66,6 +67,7 @@ Every component reads OKLCH tokens — override them to re-skin the kit, light a
 - [x] Theme tokens (OKLCH, light/dark)
 - [x] Live playground (`index.html`)
 - [ ] React bindings
+- [x] Glass tab bar (floating capsule + drag lens)
 - [ ] Glass select / dialog
 - [ ] Streaming text reveal
 
