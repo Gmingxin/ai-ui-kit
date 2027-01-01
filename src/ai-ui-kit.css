@@ -173,3 +173,107 @@
 @media (prefers-reduced-motion:reduce){
   .glass-tabbar__tab{transition:none}
 }
+
+/* StreamingText — token-stream reveal (src/streaming-text.js).
+   Each chunk settles blur→sharp on the breathing ease; a soft caret trails
+   the stream. The sr-only span announces the finished text exactly once. */
+.streaming-text{line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.streaming-text__chunk{display:inline;animation:stream-chunk-in .45s var(--ease-breath) both}
+@keyframes stream-chunk-in{
+  from{opacity:0;filter:blur(4px)}
+  to{opacity:1;filter:blur(0)}
+}
+.streaming-text__caret{
+  display:inline-block;width:7px;height:1.05em;margin-left:2px;
+  vertical-align:text-bottom;border-radius:2px;
+  background:var(--ai-accent);opacity:.75;
+  animation:stream-caret 1.05s var(--ease-breath) infinite;
+}
+@keyframes stream-caret{0%,100%{opacity:.75}50%{opacity:.15}}
+.streaming-text__sr{
+  position:absolute;width:1px;height:1px;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap;
+}
+@media (prefers-reduced-motion:reduce){
+  .streaming-text__chunk{animation:none}
+  .streaming-text__caret{animation:none;opacity:.4}
+}
+
+/* GlassDialog — liquid-glass modal on native <dialog> (src/glass-dialog.js).
+   Entrance breathes in (rise + settle, no bounce); exit is the same motion
+   reversed, driven by the .glass-dialog--closing class the helper adds.
+   Markup:
+     <dialog class="glass-dialog"><h3>…</h3><p>…</p>
+       <div class="glass-dialog__actions">
+         <button class="breath-btn">Cancel</button>
+         <button class="breath-btn" autofocus>Confirm</button>
+       </div></dialog> */
+.glass-dialog{
+  max-width:min(440px,calc(100vw - 40px));padding:26px;border-radius:24px;
+  background:var(--glass-bg-strong);border:1px solid var(--glass-border);
+  color:var(--ai-ink);
+  backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);
+  box-shadow:inset 0 1px 0 var(--glass-highlight),var(--glass-shadow);
+}
+.glass-dialog::backdrop{
+  background:oklch(10% 0.02 240 / .45);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+}
+.glass-dialog[open]{animation:dialog-in .32s var(--ease-breath)}
+.glass-dialog--closing{animation:dialog-out .24s var(--ease-breath) both}
+.glass-dialog[open]::backdrop{animation:backdrop-in .32s var(--ease-breath)}
+@keyframes dialog-in{
+  from{opacity:0;transform:translateY(14px) scale(.985)}
+  to{opacity:1;transform:none}
+}
+@keyframes dialog-out{
+  from{opacity:1;transform:none}
+  to{opacity:0;transform:translateY(10px) scale(.99)}
+}
+@keyframes backdrop-in{from{opacity:0}to{opacity:1}}
+.glass-dialog h3{margin:0 0 8px;font-size:18px;letter-spacing:-.01em}
+.glass-dialog p{margin:0;line-height:1.6;color:var(--ai-ink-muted)}
+.glass-dialog__actions{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
+@media (prefers-reduced-motion:reduce){
+  .glass-dialog[open],.glass-dialog--closing,.glass-dialog[open]::backdrop{animation:none}
+}
+
+/* GlassSelect — liquid-glass skin on the native <select> (src/glass-select.js).
+   Native on purpose: keyboard type-ahead, the mobile OS picker and form
+   semantics stay correct. The helper sizes the pill to the selected label;
+   width transitions on the breathing ease so switching models feels alive.
+   Markup:
+     <span class="glass-select"><select><option>Auto</option>…</select></span> */
+.glass-select{position:relative;display:inline-flex}
+.glass-select select{
+  appearance:none;-webkit-appearance:none;
+  padding:9px 38px 9px 16px;border-radius:999px;
+  border:1px solid var(--glass-border);background:var(--glass-bg);
+  color:inherit;font:inherit;line-height:1.4;cursor:pointer;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  text-overflow:ellipsis;white-space:nowrap;overflow:hidden;
+  transition:background .15s var(--ease-breath),border-color .15s var(--ease-breath),
+    width .3s var(--ease-breath);
+}
+.glass-select select:hover{background:var(--glass-bg-strong);border-color:var(--glass-highlight)}
+.glass-select select:focus-visible{outline:2px solid var(--ai-accent);outline-offset:2px}
+.glass-select select:disabled{opacity:.45;cursor:not-allowed}
+.glass-select::after{
+  content:"";position:absolute;right:16px;top:50%;width:7px;height:7px;
+  border-right:1.8px solid var(--ai-ink-muted);border-bottom:1.8px solid var(--ai-ink-muted);
+  transform:translateY(-70%) rotate(45deg);pointer-events:none;
+  transition:transform .25s var(--ease-breath);
+}
+.glass-select:focus-within::after{transform:translateY(-30%) rotate(225deg)}
+@media (prefers-reduced-motion:reduce){
+  .glass-select select,.glass-select::after{transition:none}
+}
+
+/* TokenTicker — live token + cost counter (src/token-ticker.js).
+   Tabular figures so digits never shift layout while streaming. */
+.token-ticker{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;
+  border-radius:999px;border:1px solid var(--glass-border);background:var(--glass-bg);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  font-size:13px;font-variant-numeric:tabular-nums;color:var(--ai-ink-muted)}
+.token-ticker__sr{position:absolute;width:1px;height:1px;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap}

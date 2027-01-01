@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ai-ui-kit — live playground</title>
 <meta name="description" content="Design-first UI components for AI products: liquid glass, breathing motion, zero dependencies.">
+<meta property="og:title" content="ai-ui-kit — design-first UI for AI products">
+<meta property="og:description" content="12 zero-dependency components: liquid glass, streaming text, token ticker. Live playground, no build step.">
+<meta property="og:type" content="website">
 <link rel="stylesheet" href="src/ai-ui-kit.css">
 <style>
   body{margin:0;min-height:100vh;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -32,7 +35,7 @@
     breathing hover motion, OKLCH theme tokens, zero dependencies.
     This page is the live playground: every component below is the real CSS, no build step.</p>
     <p class="row" style="margin-top:16px">
-      <span class="token-chip"><span class="dot"></span><b>8</b> components</span>
+      <span class="token-chip"><span class="dot"></span><b>12</b> components</span>
       <span class="token-chip"><b>0</b> dependencies</span>
       <span class="token-chip">MIT</span>
     </p>
@@ -102,6 +105,55 @@
     </div>
   </section>
 
+  <section>
+    <h2>StreamingText (LLM token reveal)</h2>
+    <div class="glass-card card">
+      <p id="stream-demo" style="margin:0 0 14px;min-height:3.3em"></p>
+      <button class="breath-btn" type="button" id="stream-replay">Replay stream</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>GlassDialog (native &lt;dialog&gt;, backdrop click dismisses)</h2>
+    <div class="row">
+      <button class="breath-btn" type="button" id="dialog-open">Delete conversation…</button>
+      <span class="token-chip" id="dialog-result">not opened yet</span>
+    </div>
+    <dialog class="glass-dialog" id="dialog-demo" aria-labelledby="dialog-title">
+      <h3 id="dialog-title">Delete this conversation?</h3>
+      <p>The model context, attachments and shared link go with it. This cannot be undone — Esc or a click outside dismisses safely.</p>
+      <div class="glass-dialog__actions">
+        <button class="breath-btn" type="button" data-close="cancel">Cancel</button>
+        <button class="breath-btn" type="button" data-close="delete" autofocus>Delete</button>
+      </div>
+    </dialog>
+  </section>
+
+  <section>
+    <h2>GlassSelect (native &lt;select&gt;, pill hugs the label)</h2>
+    <div class="row">
+      <span class="glass-select">
+        <select id="model-select" aria-label="Choose model">
+          <option value="auto">Auto</option>
+          <option value="fast">Fast · ~0.4s</option>
+          <option value="deep">Deep think · extended reasoning</option>
+          <option value="local">Local · offline</option>
+        </select>
+      </span>
+      <span class="token-chip" id="model-result">model <b>auto</b></span>
+    </div>
+    <p style="margin:0;color:var(--ai-ink-muted);font-size:14px">Keyboard type-ahead and the mobile picker stay native; the pill breathes to fit each label.</p>
+  </section>
+
+  <section>
+    <h2>TokenTicker (live usage + cost)</h2>
+    <div class="row">
+      <span id="ticker-demo"></span>
+      <button class="breath-btn" type="button" id="ticker-run">Simulate stream</button>
+    </div>
+    <p style="margin:0;color:var(--ai-ink-muted);font-size:14px">Tabular figures, breathing catch-up, sub-cent cost shown honestly as &lt; $0.01; screen readers hear only the final total.</p>
+  </section>
+
   <footer>
     Built by <a href="https://github.com/Gmingxin">Mingxin Guo</a> ·
     <a href="https://github.com/Gmingxin/ai-ui-kit">Source on GitHub</a> ·
@@ -109,5 +161,65 @@
   </footer>
 </main>
 <script src="src/glass-tabbar.js"></script>
+<script src="src/streaming-text.js"></script>
+<script src="src/glass-dialog.js"></script>
+<script src="src/glass-select.js"></script>
+<script src="src/token-ticker.js"></script>
+<script>
+  (function () {
+    var el = document.getElementById("stream-demo");
+    var btn = document.getElementById("stream-replay");
+    var text = "Tokens arrive unevenly — 流式输出不该抖动。Each chunk settles blur to sharp on a breathing ease, and screen readers hear the finished answer once, not token by token.";
+    var timer = null;
+    function play() {
+      clearInterval(timer);
+      var stream = StreamingText.create(el);
+      var pieces = StreamingText.splitChunks(text);
+      var i = 0;
+      timer = setInterval(function () {
+        /* uneven batches, like a real model stream */
+        var n = 1 + Math.floor(Math.random() * 3);
+        for (var k = 0; k < n && i < pieces.length; k++) stream.push(pieces[i++]);
+        if (i >= pieces.length) { clearInterval(timer); stream.finish(); }
+      }, 70);
+    }
+    btn.addEventListener("click", play);
+    play();
+  })();
+</script>
+<script>
+  (function () {
+    var result = document.getElementById("dialog-result");
+    var dlg = GlassDialog.attach(document.getElementById("dialog-demo"), {
+      onClose: function (value) { result.textContent = "closed: " + (value || "dismiss"); }
+    });
+    document.getElementById("dialog-open").addEventListener("click", function () { dlg.open(); });
+    document.querySelectorAll("#dialog-demo [data-close]").forEach(function (btn) {
+      btn.addEventListener("click", function () { dlg.close(btn.dataset.close); });
+    });
+  })();
+</script>
+<script>
+  (function () {
+    var sel = document.getElementById("model-select");
+    var out = document.getElementById("model-result");
+    GlassSelect.attach(sel);
+    sel.addEventListener("change", function () {
+      out.innerHTML = "model <b>" + sel.value + "</b>";
+    });
+  })();
+</script>
+<script>
+  (function () {
+    var t = TokenTicker.create(document.getElementById("ticker-demo"), { pricePer1k: 0.002 });
+    document.getElementById("ticker-run").addEventListener("click", function () {
+      t.reset(); var n = 0;
+      var iv = setInterval(function () {
+        t.add(20 + Math.floor(Math.random() * 60));
+        if (++n >= 24) { clearInterval(iv); t.finish(); }
+      }, 90);
+    });
+  })();
+</script>
 </body>
 </html>
