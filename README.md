@@ -3,6 +3,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT">
   <img src="https://img.shields.io/badge/zero--dependencies-CSS%20%2B%20vanilla%20JS-2ea44f" alt="zero dependencies">
+  <img src="https://github.com/Gmingxin/ai-ui-kit/actions/workflows/ci.yml/badge.svg" alt="CI">
 </p>
 
 **Design-first UI components for AI products — liquid glass surfaces, breathing hover motion, and interfaces that don't look AI-generated.**
